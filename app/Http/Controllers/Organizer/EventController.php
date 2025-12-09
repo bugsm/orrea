@@ -39,8 +39,7 @@ class EventController extends Controller
     
     public function create()
     {
-        $venues = Venue::all();
-        return view('organizer.events.create', compact('venues'));
+        return view('organizer.events.create');
     }
     
     public function store(StoreEventRequest $request)
@@ -53,10 +52,24 @@ class EventController extends Controller
             $imagePath = $request->file('image')->store('events', 'public');
         }
         
+        // Create or find venue
+        $venue = Venue::firstOrCreate(
+            [
+                'name' => $request->venue_name,
+                'organizer_id' => $organizer->id
+            ],
+            [
+                'slug' => Str::slug($request->venue_name) . '-' . Str::random(5),
+                'address' => $request->venue_address,
+                'city' => $request->location,
+                'capacity' => 1000 // Default capacity
+            ]
+        );
+
         // Create event
         $event = Event::create([
             'organizer_id' => $organizer->id,
-            'venue_id' => $request->venue_id,
+            'venue_id' => $venue->id,
             'title' => $request->title,
             'slug' => Str::slug($request->title) . '-' . Str::random(6),
             'description' => $request->description,
