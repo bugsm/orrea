@@ -16,7 +16,8 @@ class StoreEventRequest extends FormRequest
         return [
             'title' => 'required|string|max:255',
             'description' => 'required|string',
-            'venue_id' => 'required|exists:venues,id',
+            'venue_name' => 'required|string|max:255',
+            'venue_address' => 'required|string|max:255',
             'image' => 'nullable|image|max:2048',
             'location' => 'required|string|max:255',
             'start_time' => 'required|date|after:now',

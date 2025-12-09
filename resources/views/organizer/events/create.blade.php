@@ -49,21 +49,30 @@
                 @enderror
             </div>
             
-            <!-- Venue -->
+            <!-- Venue Name -->
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-2">
-                    Venue *
+                    Nama Venue *
                 </label>
-                <select name="venue_id" required
-                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
-                    <option value="">Pilih Venue</option>
-                    @foreach($venues as $venue)
-                        <option value="{{ $venue->id }}" {{ old('venue_id') == $venue->id ? 'selected' : '' }}>
-                            {{ $venue->name }} - {{ $venue->address }}
-                        </option>
-                    @endforeach
-                </select>
-                @error('venue_id')
+                <input type="text" name="venue_name" required
+                       class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                       placeholder="Contoh: Gelora Bung Karno"
+                       value="{{ old('venue_name') }}">
+                @error('venue_name')
+                    <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <!-- Venue Address -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">
+                    Alamat Venue *
+                </label>
+                <input type="text" name="venue_address" required
+                       class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                       placeholder="Contoh: Jl. Pintu Satu Senayan, Jakarta"
+                       value="{{ old('venue_address') }}">
+                @error('venue_address')
                     <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
                 @enderror
             </div>

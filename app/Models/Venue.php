@@ -17,7 +17,10 @@ class Venue extends Model
     protected $table = 'venues';
 
     protected $fillable = [
+        'id',
+        'organizer_id',
         'name',
+        'slug',
         'address',
         'city',
         'capacity',
